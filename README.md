@@ -13,3 +13,14 @@ Run your Espresso tests on BrowserStack App Automate
 ## Optional Inputs
 
 - `AC_BROWSERSTACK_PAYLOAD`: Build Payload. `AC_BROWSERSTACK_APP_URL` and `AC_BROWSERSTACK_TEST_URL` will be auto generated. Please check [documentation](https://www.browserstack.com/docs/app-automate/api-reference/espresso/builds#execute-a-build) for more details about the payload.
+
+## Running tests
+
+Unit tests use RSpec and the Ruby standard library only (no Gemfile or Bundler).
+
+```bash
+gem install rspec
+ruby test/test_main.rb
+```
+
+The run prints one line per test and a line coverage report for `main.rb` at the end. Tests never call the BrowserStack API or use the network, and only write inside a temporary directory.
